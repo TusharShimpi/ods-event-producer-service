@@ -2,17 +2,17 @@ FROM openjdk:17-jdk-slim
 
 WORKDIR /app
 
-COPY gradle gradle
-COPY gradlew .
-COPY build.gradle .
-COPY settings.gradle .
+COPY .mvn .mvn
+COPY mvnw .
+COPY pom.xml .
 
-RUN ./gradlew dependencies --no-daemon
+RUN chmod +x mvnw
+RUN ./mvnw dependency:go-offline -B
 
 COPY src src
 
-RUN ./gradlew build --no-daemon -x test
+RUN ./mvnw clean package -DskipTests
 
 EXPOSE 8080
 
-CMD ["java", "-jar", "build/libs/ods-event-producer-service-0.0.1-SNAPSHOT.jar"]
+CMD ["java", "-jar", "target/ods-event-producer-service-0.0.1-SNAPSHOT.jar"]

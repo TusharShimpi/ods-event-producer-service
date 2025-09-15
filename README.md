@@ -103,7 +103,7 @@ Each channel requires a specific Bearer token:
 ### Prerequisites
 - Java 17
 - Docker & Docker Compose
-- Gradle 8.5+
+- Maven 3.9+
 
 ### Local Development with Docker
 
@@ -111,7 +111,7 @@ Each channel requires a specific Bearer token:
 ```bash
 git clone <repository-url>
 cd ods-event-producer-service
-./gradlew build
+./mvnw clean compile
 ```
 
 2. **Start the complete stack:**
@@ -173,13 +173,13 @@ curl -X POST http://localhost:8080/events/chatbot \
 
 ```bash
 # Run all tests
-./gradlew test
+./mvnw test
 
 # Run tests with coverage
-./gradlew test jacocoTestReport
+./mvnw test jacoco:report
 
 # Run specific test class
-./gradlew test --tests EventControllerTest
+./mvnw test -Dtest=EventControllerTest
 ```
 
 ## Configuration
@@ -317,13 +317,13 @@ The project follows SOLID principles and includes:
 
 ```bash
 # Build JAR
-./gradlew bootJar
+./mvnw clean package
 
 # Build Docker image
 docker build -t ods-event-producer:latest .
 
 # Run with production profile
-java -jar -Dspring.profiles.active=prod build/libs/ods-event-producer-service-0.0.1-SNAPSHOT.jar
+java -jar -Dspring.profiles.active=prod target/ods-event-producer-service-0.0.1-SNAPSHOT.jar
 ```
 
 ## Troubleshooting
@@ -368,7 +368,7 @@ docker-compose logs ods-event-producer | grep "correlation-id-123"
 1. Fork the repository
 2. Create a feature branch: `git checkout -b feature/new-feature`
 3. Make changes and add tests
-4. Run tests: `./gradlew test`
+4. Run tests: `./mvnw test`
 5. Submit a pull request
 
 ## License
