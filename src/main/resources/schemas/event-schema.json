@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "conversationId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the conversation"
+    },
+    "interactionId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the interaction"
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["IVR", "VOICE_BOT", "VOICE_AGENT", "CHAT_BOT", "CHAT"],
+      "description": "Channel type"
+    },
+    "eventType": {
+      "type": "string",
+      "enum": [
+        "CHANNEL_INITIATED",
+        "CHANNEL_CONNECTED", 
+        "CHANNEL_IN_PROGRESS",
+        "CHANNEL_ON_HOLD",
+        "CHANNEL_RESUMED",
+        "CHANNEL_TRANSFERRED",
+        "CHANNEL_ENDED",
+        "CHANNEL_FAILED"
+      ],
+      "description": "Type of event"
+    },
+    "eventContent": {
+      "type": "object",
+      "description": "Custom channel metadata",
+      "additionalProperties": true
+    }
+  },
+  "required": ["conversationId", "interactionId", "channel", "eventType"],
+  "additionalProperties": false
+}

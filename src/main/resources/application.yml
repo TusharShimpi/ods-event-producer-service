@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ods-event-producer-service
+  
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+      retries: 3
+      batch-size: 16384
+      linger-ms: 1
+      buffer-memory: 33554432
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+app:
+  kafka:
+    topic: ${KAFKA_TOPIC:ods-events}
+  
+  auth:
+    tokens:
+      ivr: ${IVR_TOKEN:ivr-token-123}
+      voicebot: ${VOICEBOT_TOKEN:voicebot-token-123}
+      voiceagent: ${VOICEAGENT_TOKEN:voiceagent-token-123}
+      chatbot: ${CHATBOT_TOKEN:chatbot-token-123}
+      chat: ${CHAT_TOKEN:chat-token-123}
+
+logging:
+  level:
+    com.example.odsproducer: INFO
+    org.springframework.kafka: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level [%X{correlationId:-}] %logger{36} - %msg%n"
